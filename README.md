@@ -18,7 +18,7 @@ flowchart TD
     B[Arduino B: 좌석 B 감지] --> M
     M --> T[Raspberry Pi: 두 좌석 착석 확인]
     T --> C[좌석별 사진 촬영 → 음성 녹음]
-    C -->|HTTP POST /decide| AI[Colab: 음성 인식·분위기 분석]
+    C -->|HTTP POST /decide| Qwen3B모델[Colab 환경]: 음성 인식·분위기 분석]
     M -->|최신 온습도| AI
     AI --> D[대화 문구·분위기·에어컨 명령 생성]
     D --> CMD[Mobius cmd 컨테이너]
@@ -55,7 +55,6 @@ flowchart TD
 - **하드웨어**: Arduino UNO R4 WiFi, Raspberry Pi, DHT11, HC-SR04, 카메라, 마이크, 화면, 스피커, IR 송신기
 - **소프트웨어**: Arduino C/C++, Python, OpenCV, Tkinter, PyTorch, Transformers, Whisper, FastAPI
 - **통신**: oneM2M/Mobius, HTTP(S), MQTT, ngrok
-
-## 현재 상태
-
-장치와 외부 서비스 설정이 필요한 실험용 코드입니다. 실행 전 Python 인증 설정 모듈, `mobius_client.py`, Mobius 리소스·구독 및 음악 파일을 별도로 준비해야 합니다. AI 노트북의 모델 ID와 로딩 클래스가 일치하지 않으며, 에어컨 OFF용 IR 데이터도 실제 장치 신호로 교체해야 합니다.
+</br>
+</br>
+<img width="800" height="450" alt="image" src="https://github.com/user-attachments/assets/09378fbe-1240-4d0f-a48e-500825b567cb" />
