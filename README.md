@@ -14,16 +14,16 @@
 
 ```mermaid
 flowchart TD
-    A[Arduino A: 온습도·좌석 A 감지] --> M[oneM2M / Mobius]
-    B[Arduino B: 좌석 B 감지] --> M
-    M --> T[Raspberry Pi: 두 좌석 착석 확인]
-    T --> C[좌석별 사진 촬영 → 음성 녹음]
-    C -->|HTTP POST /decide| Qwen3B모델[Colab 환경]: 음성 인식·분위기 분석]
+    A["Arduino A: 온습도·좌석 A 감지"] --> M["oneM2M / Mobius"]
+    B["Arduino B: 좌석 B 감지"] --> M
+    M --> T["Raspberry Pi: 두 좌석 착석 확인"]
+    T --> C["좌석별 사진 촬영 → 음성 녹음"]
+    C -->|HTTP POST /decide| AI["Qwen 3B 모델: Colab 환경<br>음성 인식·분위기 분석"]
     M -->|최신 온습도| AI
-    AI --> D[대화 문구·분위기·에어컨 명령 생성]
-    D --> CMD[Mobius cmd 컨테이너]
-    CMD -->|MQTT 알림| OUT[Raspberry Pi: 화면·음악 출력]
-    CMD -->|HTTP 폴링| IR[Arduino B: 에어컨 IR 제어]
+    AI --> D["대화 문구·분위기·에어컨 명령 생성"]
+    D --> CMD["Mobius cmd 컨테이너"]
+    CMD -->|MQTT 알림| OUT["Raspberry Pi: 화면·음악 출력"]
+    CMD -->|HTTP 폴링| IR["Arduino B: 에어컨 IR 제어"]
 ```
 
 수집 진입점은 `mic_camera_lcd_pipeline/trigger_final.py`입니다. 현재는 착석을 기다린 뒤 촬영·녹음·서버 요청을 한 번 수행하고 종료합니다. 화면·음악 수신 프로그램인 `lcd_speaker.py`는 별도로 실행합니다.
